@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radha Sarda — Robotics & AI Engineer</title>
+<meta name="description" content="Radha Sarda — final-year Robotics & AI engineer: autonomous mobile robots (ROS 2), GPS-denied UAV navigation (IIT Bombay), computer vision and embedded systems.">
+<meta property="og:title" content="Radha Sarda — Robotics & AI Engineer">
+<meta property="og:description" content="Autonomous robots, UAV navigation, computer vision and embedded systems.">
+<meta property="og:image" content="https://radha1805.github.io/assets/amr/robot-front.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2316181b'/><rect x='7' y='9' width='18' height='6' rx='2' fill='%2320a37f'/><rect x='8' y='15' width='16' height='8' fill='%23e0561b'/><circle cx='11' cy='25' r='3' fill='%23fff'/><circle cx='21' cy='25' r='3' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, professional engineering portfolio. IDEA: the intro robot delivers the portfolio; the same robot quietly drives the Experience timeline.
+   PICTURE: side-view AMR. COLOUR: warm white #f6f5f1, paper #fffefb, ink #16181b, one accent orange #e0561b, belt green #1f9e7a used only on the robot.
+   TYPE: IBM Plex Sans + Plex Mono for small labels. LAYOUT: plain sections; motion only in three places (intro, experience drive, skills scan). */
+:root{--bg:#f6f5f1;--paper:#fffefb;--ink:#16181b;--ink2:#4a4f57;--ink3:#8a9099;--line:#e2dfd6;--acc:#e0561b;--grn:#1f9e7a;--mono:'IBM Plex Mono',ui-monospace,monospace;--max:1120px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.label{font:500 12px var(--mono);color:var(--acc)}
+h2{font-size:clamp(30px,3.4vw,40px);letter-spacing:-.025em;line-height:1.1;margin-top:8px}
+.lede{color:var(--ink2);max-width:560px;margin-top:10px}
+section{padding:100px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 14px 'IBM Plex Sans';padding:11px 18px;border-radius:6px;border:1px solid var(--ink);text-decoration:none;transition:.2s;background:none;color:var(--ink);cursor:pointer}
+.btn.a{background:var(--ink);color:#fff}.btn.a:hover{background:var(--acc);border-color:var(--acc)}
+.btn:not(.a):hover{background:var(--ink);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:11.5px var(--mono);padding:3px 8px;border:1px solid var(--line);border-radius:4px;color:var(--ink2);background:var(--bg)}
+
+/* ---------- intro overlay ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease .35s,visibility .9s}
+#intro .st{width:min(1000px,96vw);transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .6s ease .3s;transform-origin:82% 62%}
+#intro .s{font:12px var(--mono);color:var(--ink3);margin-top:10px;height:18px;transition:opacity .3s}
+#intro .s b{color:var(--acc);font-weight:500}
+#intro button{position:absolute;top:20px;right:24px;font:12px var(--mono);background:none;border:1px solid var(--line);border-radius:5px;padding:7px 12px;cursor:pointer;color:var(--ink2)}
+#intro.open .st{transform:scale(7);opacity:0}
+#intro.open .s,#intro.open button{opacity:0}
+#intro.open{opacity:0;visibility:hidden}
+body.intro-on{overflow:hidden}
+body.intro-on main,body.intro-on header{opacity:0}
+main,header{transition:opacity .6s ease .4s}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:30;background:rgba(246,245,241,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,opacity .6s ease .4s}
+header.sc{border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font:600 15px 'IBM Plex Sans';text-decoration:none}
+nav{display:flex;gap:26px;align-items:center}
+nav a{font-size:14px;color:var(--ink2);text-decoration:none}
+nav a:hover,nav a.on{color:var(--ink)}
+nav .btn{padding:7px 13px;font-size:13px}
+@media(max-width:820px){nav a:not(.btn){display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:84px 0 70px}
+.hero .wrap.sw{display:block}
+.hero .wrap:not(.sw){display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,72px);line-height:1;letter-spacing:-.035em;margin:14px 0 18px}
+.hero p{font-size:17.5px;color:var(--ink2);max-width:540px}
+.hero .ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.slam{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -32px rgba(0,0,0,.3)}
+.slam .top,.slam .bot{display:flex;justify-content:space-between;padding:9px 14px;font:11px var(--mono);color:var(--ink3)}
+.slam .top{border-bottom:1px solid var(--line)}.slam .bot{border-top:1px solid var(--line)}
+.slam .top b{color:var(--grn);font-weight:500}
+.slam canvas{display:block;width:100%;aspect-ratio:5/4}
+.slam .wps{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border-top:1px solid var(--line);font:11.5px var(--mono)}
+.slam .wps span{padding:11px 12px;color:var(--ink3);border-right:1px solid var(--line)}
+.slam .wps a{padding:11px 4px;text-decoration:none;color:var(--ink);border-right:1px solid var(--line);transition:background .2s,color .2s;display:flex;justify-content:center;white-space:nowrap}
+.slam .wps a:last-child{border-right:0}
+.slam .wps a:hover,.slam .wps a.go{background:var(--ink);color:#fff}.slam .wps a.go i,.slam .wps a:hover i{color:#ff8a57}
+.slam .wps a i{font-style:normal;color:var(--ink3);font-size:10.5px}
+.slam .wps a:hover{background:var(--acc);color:#fff}.slam .wps a:hover i{color:#fff}
+@media(max-width:560px){.slam .wps{grid-template-columns:repeat(2,1fr)}.slam .wps span{display:none}}
+
+.portrait{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait figcaption{position:absolute;left:12px;bottom:12px;font:11.5px var(--mono);background:rgba(255,254,251,.92);padding:5px 9px;border-radius:5px;color:var(--ink2)}
+.portrait figcaption b{color:var(--grn);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:56px}
+.stats div{padding:20px 0 0}
+.stats b{display:block;font:600 26px 'IBM Plex Sans';letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--ink3)}
+@media(max-width:900px){.hero .wrap:not(.sw){grid-template-columns:1fr}.slam canvas{aspect-ratio:4/3}.stats{grid-template-columns:1fr 1fr;gap:10px}}
+
+/* ---------- experience: one boxed card per role, pinned and slid sideways where the screen is big enough ---------- */
+#experience{scroll-margin-top:-70px;padding:0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.drive{position:relative}
+.drive .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding:86px 0 34px}
+.drive .pin>.wrap{width:100%}
+.drive .head{display:flex;justify-content:space-between;align-items:flex-end;flex:none;margin-bottom:18px}
+.drive .prog{display:flex;gap:6px}
+.drive .prog span{width:28px;height:3px;border-radius:2px;background:var(--line);transition:.3s}
+.drive .prog span.on{background:var(--acc)}
+.stage{position:relative;flex:1;min-height:0}
+.strip{position:absolute;left:0;top:0;bottom:0;display:flex;will-change:transform}
+.panel{width:100vw;height:100%;flex:none;display:flex;align-items:center}
+.panel>.wrap{width:100%}
+.xbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px;box-shadow:0 24px 48px -36px rgba(0,0,0,.35)}
+.panel .when{font:12.5px var(--mono);color:var(--acc)}
+.panel h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;line-height:1.2;margin:6px 0 2px}
+.panel .org{color:var(--ink2);margin-bottom:12px}
+.panel ul{padding-left:18px;color:var(--ink2);font-size:14.5px}
+.panel li{margin:6px 0}
+.panel li b{color:var(--ink);font-weight:600}
+.panel .tags{margin-top:14px}
+.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;height:clamp(240px,40vh,380px)}
+.media img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:8px;cursor:zoom-in;transition:filter .3s}
+.media img:hover{filter:brightness(1.05)}
+.media img:first-child{grid-row:1/3}
+.media.two img:nth-child(2){grid-row:1/3}
+.media.four img:first-child{grid-row:auto}
+.road{position:relative;flex:none;height:2px;background:var(--line);margin-top:26px}
+.road i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);transition:width .2s}
+.ticks{position:relative;flex:none;height:22px;margin-top:8px}
+.ticks span{position:absolute;transform:translateX(-50%);font:11.5px var(--mono);color:var(--ink3);transition:.3s;white-space:nowrap}
+.ticks span::before{content:"";position:absolute;left:50%;top:-15px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3)}
+.ticks span.on{color:var(--acc)}.ticks span.on::before{border-color:var(--acc);background:var(--acc)}
+/* stacked fallback: small screens, short screens, or zoomed-in browsers */
+body.xp-stack .drive{height:auto!important}
+body.xp-stack .drive .pin{position:static;height:auto;overflow:visible;padding:90px 0 60px}
+body.xp-stack .stage{flex:none}
+body.xp-stack .strip{position:static;display:block;transform:none!important}
+body.xp-stack .panel{width:auto;height:auto;padding:10px 0}
+body.xp-stack .road,body.xp-stack .ticks,body.xp-stack .drive .prog{display:none}
+@media(max-width:900px){.xbox{grid-template-columns:minmax(0,1fr);padding:22px;gap:20px}.media{height:260px}}
+
+/* ---------- side path: subtle robot that follows the page ---------- */
+.sidepath{position:fixed;top:96px;bottom:40px;right:max(14px,calc((100vw - 1120px)/4 - 26px));width:52px;z-index:5;pointer-events:none;display:none;transition:opacity .5s}
+@media(min-width:1300px){.sidepath{display:block}}
+body.intro-on .sidepath{opacity:0}
+body.dark-zone .sp-aru{filter:invert(1)}body.dark-zone .sp-l{color:#9aa0a8}body.dark-zone .sp-l.bot.hit{color:#5fd4ad}body.dark-zone .sp-base{stroke:#80868f}
+#sp{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sp-base{fill:none;stroke:var(--ink3);stroke-width:1.2;stroke-dasharray:3 5;opacity:.55}
+.sp-done{fill:none;stroke:var(--acc);stroke-width:1.6;opacity:.85}
+.sp-aru{position:absolute;left:50%;width:18px;height:18px;margin-left:-9px;opacity:.85}
+.sp-aru.top{top:-22px}.sp-aru.bot{bottom:-22px}
+.sp-aru path:first-child{fill:var(--ink)}
+.sp-aru.bot.hit{outline:2px solid var(--grn);outline-offset:3px;border-radius:1px}
+.sp-l{position:absolute;left:50%;transform:translateX(-50%);font:10px var(--mono);color:var(--ink3);white-space:nowrap}
+.sp-l.top{top:-40px}.sp-l.bot{bottom:-40px}
+.sp-l.bot.hit{color:var(--grn)}
+#spBot{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(224,86,27,.18);will-change:transform}
+
+/* ---------- projects ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.proj{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;transition:transform .3s,box-shadow .3s,border-color .3s}
+.proj:hover{transform:translateY(-4px);box-shadow:0 18px 40px -26px rgba(0,0,0,.3);border-color:#cfcbc0}
+.proj .m{position:relative;aspect-ratio:16/10;overflow:hidden;background:#ebe8e0}
+.proj .m img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.proj:hover .m img{transform:scale(1.04)}
+.proj .f{position:absolute;top:12px;left:12px;font:500 11px var(--mono);background:var(--ink);color:#fff;padding:4px 8px;border-radius:4px}
+.proj .b{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.proj .k{font:12px var(--mono);color:var(--ink3)}
+.proj h3{font-size:18.5px;line-height:1.3}
+.proj p{font-size:14.5px;color:var(--ink2)}
+.proj .ft{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font:12.5px var(--mono)}
+.proj .ft .mt{color:var(--acc)}.proj .ft .more{color:var(--ink3)}
+.proj:hover .more{color:var(--ink)}
+.proj.big{grid-column:span 2;flex-direction:row}
+.proj.big .m{aspect-ratio:auto;width:52%}
+.proj.big h3{font-size:24px}
+@media(max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.proj.big{grid-column:auto;flex-direction:column}.proj.big .m{width:100%;aspect-ratio:16/10}}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:60;background:rgba(15,16,18,.55);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:5vh 20px;overflow:auto;opacity:0;visibility:hidden;transition:.25s}
+#modal.open{opacity:1;visibility:visible}
+#modal .box{background:var(--paper);border-radius:14px;max-width:860px;width:100%;overflow:hidden;transform:translateY(16px);transition:transform .3s}
+#modal.open .box{transform:none}
+#modal .mh{padding:26px 28px 6px;display:flex;justify-content:space-between;gap:20px}
+#modal h3{font-size:26px;letter-spacing:-.02em;margin-top:4px}
+#modal .x{background:#fff;border:1px solid var(--ink);border-radius:6px;width:38px;height:38px;font:400 22px/1 'IBM Plex Sans',sans-serif;color:var(--ink);cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;padding:0}
+#modal .x:hover{background:var(--ink);color:#fff}
+#modal .mb{padding:6px 28px 28px}
+#modal .mline{color:var(--ink2)}
+#modal .res{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:18px 0 6px}
+#modal .res div{background:#fff;padding:14px 16px}
+#modal .res b{display:block;font:600 22px 'IBM Plex Sans';letter-spacing:-.02em;color:var(--ink)}
+#modal .res span{font-size:13px;color:var(--ink2);line-height:1.4;display:block;margin-top:2px}
+#modal .note{font:11.5px var(--mono);color:var(--ink3);margin-bottom:6px}
+#modal h4{font:500 12px var(--mono);color:var(--acc);margin:22px 0 8px}
+#modal .mgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:32px}
+#modal .mgrid p{color:var(--ink2);font-size:15px}
+#modal ul{padding-left:18px;color:var(--ink2);font-size:15px}
+#modal li{margin:5px 0}
+#modal .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#modal .gal .tile{width:100%;height:150px;object-fit:cover;border-radius:8px;background:#f1efe8;cursor:zoom-in;transition:filter .2s}
+#modal .gal img.tile:hover{filter:brightness(1.06)}
+#modal .gal .w{grid-column:span 2;object-position:top}
+#modal .gal .vid{grid-column:1/-1;height:300px;background:#000;cursor:auto}
+#modal .gal:has(.tile:nth-child(2):last-child) .tile{height:200px}
+#modal .mlinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:640px){#modal .res{grid-template-columns:1fr 1fr!important}#modal .mgrid{grid-template-columns:1fr;gap:0}#modal .gal{grid-template-columns:1fr 1fr}#modal .gal .w,#modal .gal .vid{grid-column:1/-1}#modal .gal .vid{height:200px}}
+
+/* ---------- skills: lidar scan ---------- */
+#skills{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sk{margin-top:40px}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.groups .grp{padding:24px;border-right:1px solid var(--line)}.groups .grp:last-child{border-right:0}
+.grp h4{font:500 12px var(--mono);color:var(--ink3);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.grp .chips{display:flex;flex-wrap:wrap;gap:6px}
+.grp .chips span{font-size:13.5px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);transition:border-color .4s}
+.grp.hit .chips span{border-color:#cfcbc0}
+@media(max-width:900px){.groups{grid-template-columns:1fr 1fr}.groups .grp{border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.groups{grid-template-columns:1fr}.groups .grp{border-right:0}}
+
+/* ---------- about ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row span:last-child{font:12.5px var(--mono);color:var(--ink3);white-space:nowrap}
+.row small{display:block;color:var(--ink3);font-size:13px;margin-top:2px}
+.two h4{font:500 12px var(--mono);color:var(--ink3);margin:28px 0 8px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact{background:var(--ink);color:#fff}
+.contact .label{color:#ff8a57}
+.contact h2{font-size:clamp(32px,4vw,46px);max-width:640px}
+.contact p{color:#b9bec6;max-width:540px;margin-top:12px}
+.cl{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#33373d;margin-top:40px;border:1px solid #33373d;border-radius:10px;overflow:hidden}
+.cl a{background:var(--ink);padding:20px;text-decoration:none;font-size:15px;transition:.2s}
+.cl a small{display:block;font:11px var(--mono);color:#80868f;margin-bottom:4px}
+.cl a:hover{background:#25282d;color:#ff8a57}
+@media(max-width:820px){.cl{grid-template-columns:1fr 1fr}}
+footer{background:var(--ink);color:#80868f;font:12px var(--mono);padding:22px 0;border-top:1px solid #2b2f35}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{background:none;border:0;color:#80868f;font:inherit;cursor:pointer;text-decoration:underline}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(10,11,13,.92);display:none;align-items:center;justify-content:center;padding:40px;cursor:zoom-out}
+#lb.open{display:flex}#lb img{max-height:86vh;max-width:92vw;border-radius:6px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="intro-on">
+
+<div id="intro" aria-hidden="true"><button id="skip">Skip intro →</button><div class="st" id="ist"></div><div class="s" id="iss"></div></div>
+
+<header id="hdr"><div class="wrap">
+  <a class="brand" href="#top">Radha Sarda</a>
+  <nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a><a class="btn a" href="resume.pdf" target="_blank" rel="noopener">Résumé ↓</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="label">Robotics &amp; AI Engineer · B.Tech 2027</div>
+    <h1>Radha Sarda</h1>
+    <p>Final-year Robotics &amp; AI student at KJ Somaiya School of Engineering, Mumbai, with a minor in Aerospace. I build robots end to end: perception, navigation and the embedded systems underneath.</p>
+    <div class="ctas"><a class="btn a" href="#projects">View projects</a><a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a></div>
+  </div>
+  <div class="slam"><div class="top"><span>/map · slam_toolbox</span><b id="slamSt">● mapping</b></div><canvas id="slam" aria-label="Animation of a robot building a LiDAR map and docking at an ArUco marker"></canvas><div class="bot"><span>LiDAR → map → ArUco dock</span><span id="slamPose">x 0.00  y 0.00</span></div><nav class="wps" aria-label="Jump to section"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div>
+</div>
+<div class="wrap sw"><div class="stats">
+  <div><b>8.64</b><span>CGPA · 10.0 in Sem 5–6</span></div>
+  <div><b>60%+</b><span>less UAV drift · IIT Bombay</span></div>
+  <div><b>1.15 cm</b><span>robot docking precision · final-year AMR</span></div>
+  <div><b>Rank #2</b><span>AI Startup India · Stage 1</span></div>
+</div></div></div>
+
+<!-- EXPERIENCE: the robot drives past each role -->
+<section id="experience"><div class="drive" id="drive"><div class="pin">
+  <div class="head wrap"><div><div class="label">Experience</div><h2>Where I've worked</h2></div><div class="prog" id="xprog"></div></div>
+  <div class="stage"><div class="strip" id="strip"></div></div>
+  <div class="wrap"><div class="road"><i id="fillLine"></i></div><div class="ticks" id="ticks"></div></div>
+</div></div></section>
+
+<!-- PROJECTS -->
+<section id="projects"><div class="wrap">
+  <div class="reveal"><div class="label">Projects</div><h2>Selected work</h2><p class="lede">Robotics, embedded systems and applied AI. Click any project for photos, video and details.</p></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<!-- SKILLS -->
+<section id="skills"><div class="wrap">
+  <div class="reveal"><div class="label">Skills</div><h2>Toolbox</h2></div>
+  <div class="sk">
+    <div class="groups" id="groups"></div>
+  </div>
+</div></section>
+
+<!-- ABOUT -->
+<section id="about"><div class="wrap"><div class="two">
+  <div class="reveal"><div class="label">Education</div><h2 style="margin-bottom:18px">Background</h2>
+    <div class="row"><span>B.Tech, Robotics &amp; Artificial Intelligence<small>Minor in Aerospace · KJ Somaiya School of Engineering, Mumbai · CGPA 8.64</small></span><span>2023 – 27</span></div>
+    <div class="row"><span>HSC (Class XII)<small>St. Paul Junior College, Nagpur</small></span><span>2023</span></div>
+    <div class="row"><span>CBSE (Class X)<small>Delhi Public School, Nagpur · 93.6%</small></span><span>2021</span></div>
+    <h4>Certifications</h4>
+    <div class="row"><span>Certified AI Practitioner<small>IIT Bombay</small></span><span></span></div>
+    <div class="row"><span>Machine Learning and Human Learning<small>University of Illinois Urbana-Champaign</small></span><span></span></div>
+    <div class="row"><span>Data Analytics Job Simulation<small>Forage</small></span><span></span></div>
+    <div class="row"><span>SheFi Scholar<small>SheFi</small></span><span></span></div>
+    <div class="row"><span>Simulink Onramp<small>MathWorks</small></span><span></span></div>
+  </div>
+  <div class="reveal"><div class="label">Leadership</div><h2 style="margin-bottom:18px">Beyond the lab</h2>
+    <div class="row"><span>Operations Head, MESA<small>Ran MechTech Ideathon 2026: 25+ teams, ₹35,000 prize pool, 8 domains</small></span><span>2025 – 26</span></div>
+    <div class="row"><span>Deputy General Secretary<small>12+ technical events and industrial visits</small></span><span>2024 – 25</span></div>
+    <div class="row"><span>Volunteer, MAA Association (NGO)<small>Community service, Nagpur</small></span><span>2024 – Present</span></div>
+    <h4>Achievements</h4>
+    <div class="row"><span>Best Team Award<small>Periscope Digital Healthcare Hackathon (Medura)</small></span><span>2025</span></div>
+    <div class="row"><span>Rank #2, Stage 1<small>AI Startup India Grand Challenge · 0.96 mAP</small></span><span>2025</span></div>
+    <div class="row"><span>2nd Rank Overall<small>Bengal Board Junior Art Diploma</small></span><span>2019</span></div>
+    <h4>Languages</h4><p style="font-size:15px;color:var(--ink2)">English, Hindi and Rajasthani (native) · Marathi (professional) · Turkish (elementary)</p>
+  </div>
+</div></div></section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact"><div class="wrap">
+  <div class="label">Contact</div>
+  <h2>Open to robotics, autonomy and perception roles.</h2>
+  <p>Internships and full-time roles in autonomous systems, ROS 2, computer vision or embedded AI. Based in Mumbai; open to Bangalore and relocation.</p>
+  <div class="cl">
+    <a href="mailto:radhasarda1805@gmail.com"><small>Email</small>radhasarda1805@gmail.com</a>
+    <a href="https://www.linkedin.com/in/radhasarda/" target="_blank" rel="noopener"><small>LinkedIn</small>/in/radhasarda</a>
+    <a href="https://github.com/radha1805" target="_blank" rel="noopener"><small>GitHub</small>radha1805</a>
+    <a href="resume.pdf" target="_blank" rel="noopener"><small>Résumé</small>Download PDF ↓</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Radha Sarda · Mumbai</span><button id="replay">Replay intro</button></div></footer>
+<div class="sidepath" aria-hidden="true"><svg id="sp"><path class="sp-base" id="spBase"/><path class="sp-done" id="spDone"/></svg>
+  <svg class="sp-aru top" viewBox="0 0 7 7"><path d="M0 0h7v7H0z"/><path fill="#fff" d="M1 1h1v1H1zM3 1h2v1H3zM2 2h1v2H2zM4 3h2v1H4zM1 4h1v2H1zM3 5h2v1H3z"/></svg>
+  <svg class="sp-aru bot" viewBox="0 0 7 7"><path d="M0 0h7v7H0z"/><path fill="#fff" d="M1 1h2v1H1zM4 1h1v2H4zM2 3h1v1H2zM5 3h1v2H5zM1 5h3v1H1z"/></svg>
+  <span class="sp-l top">start</span><span class="sp-l bot" id="spGoal">goal</span>
+  <span id="spBot"></span>
+</div>
+<div id="modal" role="dialog" aria-modal="true"><div class="box"></div></div>
+<div id="lb"><img alt=""></div>
+
+<script src="intro.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= CONTENT ================= */
+const XP=[
+ {yr:'IIT Bombay',when:'Dec 2024 – Jan 2025',title:'Research Intern, Autonomous UAV Navigation',org:'Indian Institute of Technology Bombay',
+  pts:['Architected a multi-sensor fusion navigation stack (<b>Here3+ GNSS, HereFlow optical flow, TF-Luna LiDAR</b>) on a Cube Orange+ running ArduPilot, with EKF source-switching for <b>reliable autonomous flight in GPS-denied environments</b>.',
+       'Configured optical-flow calibration, rangefinder parameters (0.3–4.0 m) and EKF3 source sets; tuned PID controllers for stable hover, position hold and waypoint transitions.',
+       'Validated performance through calibration cycles and Mission Planner flight-log analysis.',
+       'Reduced positional drift to <b>~2–3 m in GPS-degraded conditions</b> using optical-flow velocity and barometric height estimation: a <b>60%+ improvement</b> over the GPS-only baseline.',
+       'Also assisted the core team on a <b>one-seater ambulance drone</b> prototype (part of a planned three-seater aerial emergency-response system): verified electronics readiness for test runs and logged field data to support <b>PID tuning</b>.'],
+  tags:['ArduPilot','EKF3','Sensor fusion','Optical flow','PID','Mission Planner'],imgs:['assets/img/uav-03-quad.jpg','assets/img/uav-05-drone.jpg','assets/img/uav-06-ambulance-drone.jpg','assets/img/uav-04-mission.jpg'],four:true},
+ {yr:'Appynitty',when:'Jun 2025 – Jul 2025',title:'Artificial Intelligence Intern',org:'Appynitty Communications',
+  pts:['Built and organised a YOLOv8 computer-vision dataset of <b>14,500+ images across 8 object classes</b>, with Pascal VOC XML annotations, structured preprocessing and augmentation.',
+       'Class-balanced dataset organisation <b>reduced downstream training time by 30%</b>.',
+       'Automated quality validation and class balancing in Python, <b>cutting preprocessing overhead by 40%</b> with near-zero label errors across all 8 classes.'],
+  tags:['YOLOv8','Python','Pascal VOC','Augmentation'],imgs:['assets/img/appy-19-annotation.jpg','assets/img/appy-20-codes.jpg'],two:true},
+ {yr:'Robocon',when:'Sep 2023 – Jul 2024',title:'Embedded Systems Member, Robocon Team',org:'KJ Somaiya School of Engineering',
+  pts:['Developed embedded C/C++ firmware for a semi-autonomous competition robot: <b>holonomic drive</b>, pneumatic actuation and multi-stage mechanisms with real-time sensor feedback loops.',
+       'Designed the control architecture across <b>IMU, encoder, IR and ultrasonic</b> sensing and <b>DC, BLDC, servo, stepper and pneumatic</b> actuators.',
+       'PID tuning to <b>5–10 cm positional accuracy</b>; implemented PS/RC hybrid control for dual-mode operation.'],
+  tags:['Embedded C/C++','Holonomic drive','PID','Pneumatics'],imgs:['assets/img/robocon-21-r1.jpg','assets/img/robocon-22-r2-2.jpg','assets/img/robocon-23-robowars.jpg']}
+];
+const P=[
+ {id:'amr',big:true,kind:'Final-year project · Team lead · 2025–26',title:'Adaptive Factory Navigation',img:'assets/amr/robot-front.jpg',mt:'1.15 cm docking error',
+  line:'Low-cost conveyor AMR for small factories: maps the floor with LiDAR, drives between stations, docks precisely with ArUco markers and transfers items on its own conveyor.',
+  obj:'Commercial AMRs are expensive and general-purpose navigation stacks are hard to run on low-cost hardware. The goal was an affordable robot that maps a work area, navigates between stations on its own and hands items over reliably.',
+  role:['Led a 4-member team from design to the final evaluation.','Built the navigation stack on an AMCL-localised SLAM map: clearance map, A* search, path shortening, pure-pursuit following and LiDAR obstacle handling, in one lightweight node.','Built the ArUco docking state machine for the final approach to a station.','Integrated the Raspberry Pi 4 (ROS 2) with the ESP32 motor, odometry and conveyor controller, and trained the item-detection model.'],
+  stack:['ROS 2 Humble','SLAM Toolbox','AMCL','A* + pure pursuit','ArUco','YOLO / OpenVINO','Raspberry Pi 4','ESP32','YDLidar X2','Gazebo'],
+  res:[['100%','navigation runs reached the goal, no collisions'],['94–99%','path efficiency'],['1.15 cm','mean docking error, ~10× tighter than navigation alone'],['12 / 12','conveyor transfers succeeded'],['26.9%','Raspberry Pi 4 CPU for the full software'],['98.7%','mAP@0.5 item detector (offline test set)']],
+  note:'Results from our project report and IEEE-format research paper.',
+  gal:[['i','assets/amr/amr-labelled.jpg','w'],['i','assets/amr/robot-with-box.jpg'],['v','assets/video/amr-demo.mp4','assets/video/amr-demo-poster.jpg'],['i','assets/amr/robot-angle.jpg'],['i','assets/amr/yolo-detection.jpg'],['i','assets/amr/team.jpg']],
+  tags:['ROS 2','SLAM','AMCL','ArUco','YOLO','ESP32'],link:['Code on GitHub','https://github.com/radha1805/AMR_Robot-Nav2-ArUco-Markers'],more:['More videos & photos','https://drive.google.com/drive/folders/1-shHl08zCFElDoVKQBsKW6CEkE2i8voO']},
+ {id:'scip',kind:'Aerospace minor · Project lead · 2026',title:'SCIP: Space Collision Intelligence',img:'assets/img/scip-07-scip-results.jpg',mt:'13,800+ objects scored',
+  line:'ML platform that scores a satellite\'s collision risk and sustainability before launch.',
+  obj:'Give mission planners a pre-launch view of collision risk and orbital sustainability using live orbital data.',
+  role:['Designed a dual-module ML framework over 13,800+ real CelesTrak TLE objects with SGP4 propagation.','Built the Space Sustainability Rating engine combining conjunction data, debris proximity and orbital lifecycle.','Built the interactive visualisation front end for mission planners.'],
+  stack:['Python','SGP4','CelesTrak TLE','Machine learning','Web visualisation'],
+  res:[['13,800+','orbital objects propagated and scored'],['0–100','sustainability rating per satellite (Gold / Silver / Basic)']],
+  gal:[['i','assets/img/scip-06-scip-site.jpg'],['i','assets/img/scip-07-scip-results.jpg']],tags:['Python','SGP4','ML']},
+ {id:'abhay',kind:'Prototype · Embedded systems lead · 2025',title:'ABHAY: Assistive Hand Exoskeleton',img:'assets/img/abhay-08-compact-robotic-exoskeleton-prototype-bo.jpg',mt:'<5 ms latency',
+  line:'ESP32 physiotherapy exoskeleton driven by flex-sensor motion capture.',
+  obj:'A compact hand exoskeleton that assists finger movement during physiotherapy.',
+  role:['Built flex-sensor acquisition and closed-loop motor control on the ESP32.','Designed actuation limits and safe-range enforcement in firmware to prevent over-extension during testing.'],
+  stack:['ESP32','Flex sensors','Closed-loop motor control','Embedded C'],
+  res:[['<5 ms','end-to-end response latency'],['Firmware','enforced joint limits for patient safety']],
+  gal:[['v','assets/video/abhay-prototype.mp4','assets/video/abhay-prototype-poster.jpg'],['i','assets/img/abhay-09-exo.jpg']],tags:['ESP32','Control','Firmware']},
+ {id:'doc',kind:'AI Startup India Grand Challenge · 2025',title:'Multilingual Document Layout Segmentation',img:'assets/img/doc-16-results-0-96-map.jpg',mt:'Rank #2 · 0.96 mAP',
+  line:'Structured extraction from multilingual documents: titles, body text, tables and figures into JSON.',
+  obj:'Turn scanned multilingual documents into structured, machine-readable data.',
+  role:['Trained a YOLOv8 model to segment titles, body text, tables and figures.','Converted detections into structured JSON output and iterated across leaderboard submissions.'],
+  stack:['YOLOv8','Python','Deep learning'],
+  res:[['0.96','mAP at Stage-1 evaluation'],['#2','on the Stage-1 leaderboard']],
+  gal:[['i','assets/img/doc-16-results-0-96-map.jpg'],['i','assets/img/doc-17-rank.jpg']],tags:['YOLOv8','Computer vision','Python']},
+ {id:'med',kind:'Periscope Digital Healthcare Hackathon · 2025',title:'Medura: AI Wearable Health Monitor',img:'assets/img/med-12-hackathon-win.jpg',mt:'Best Team award',
+  line:'Wearable for elderly care with real-time anomaly detection and caregiver alerts.',
+  obj:'Detect falls and health anomalies in elderly people in real time and alert caregivers.',
+  role:['Developed the ESP32 health-monitoring pipeline.','Built a real-time Random Forest fall-detection model linked to a mobile app.'],
+  stack:['ESP32','Random Forest','Mobile app'],
+  res:[['Best Team','award at the Periscope hackathon']],
+  gal:[['v','assets/video/medura.mp4','assets/video/medura-poster.jpg'],['i','assets/img/med-13-certificate.jpg']],tags:['ESP32','ML','Healthcare']},
+ {id:'aro',kind:'Smart India Hackathon · 2025',title:'ArogyaDoot: Offline-First AI Telemedicine',img:'assets/img/aro-14-aarogyadoot.jpg',mt:'87% · 42 disease classes',
+  line:'Multilingual rural telemedicine app that works with little or no connectivity.',
+  obj:'Bring telemedicine to rural areas where internet access is unreliable.',
+  role:['Built an NLP symptom classifier.','Built a voice-enabled speech-to-text / text-to-speech interface.','Built an auto-sync engine for low-connectivity settings.'],
+  stack:['PWA','NLP','STT / TTS','Offline sync'],
+  res:[['87%','accuracy across 42 disease classes']],
+  gal:[['i','assets/img/aro-14-aarogyadoot.jpg'],['i','assets/img/aro-15-ad.jpg']],tags:['NLP','PWA','Healthcare']}
+];
+const SK=[['Robotics & autonomy',['ROS 2','Nav2','SLAM','AMCL','ArUco','EKF fusion','PID','Gazebo','RViz','ArduPilot / PX4']],
+ ['Perception & ML',['YOLOv8','OpenCV','PyTorch','TensorFlow','ONNX','Edge AI','scikit-learn']],
+ ['Embedded & hardware',['ESP32','Raspberry Pi','Arduino','Cube Orange+','LiDAR / IMU','I²C · SPI · UART','CAN','MQTT']],
+ ['Languages & tools',['Python','C / C++','MATLAB','SQL','Linux','Git','Docker','SolidWorks']]];
+
+/* ================= RENDER ================= */
+const strip=document.getElementById('strip');
+strip.innerHTML=XP.map(x=>`<article class="panel"><div class="wrap"><div class="xbox"><div><div class="when">${esc(x.when)}</div><h3>${esc(x.title)}</h3><div class="org">${esc(x.org)}</div><ul>${x.pts.map(t=>`<li>${t}</li>`).join('')}</ul><div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><div class="media ${x.two?'two':''} ${x.four?'four':''}">${x.imgs.map(i=>`<img src="${i}" alt="${esc(x.org)}">`).join('')}</div></div></div></article>`).join('');
+document.getElementById('ticks').innerHTML=XP.map(x=>`<span>${esc(x.yr)}</span>`).join('');
+document.getElementById('xprog').innerHTML=XP.map(()=>'<span></span>').join('');
+document.getElementById('grid').innerHTML=P.map(p=>`<button class="proj reveal ${p.big?'big':''}" data-id="${p.id}"><div class="m"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy">${p.big?'<span class="f">Flagship</span>':''}</div><div class="b"><div class="k">${esc(p.kind)}</div><h3>${esc(p.title)}</h3><p>${esc(p.line)}</p><div class="tags">${p.tags.slice(0,4).map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="ft"><span class="mt">${esc(p.mt)}</span><span class="more">Details →</span></div></div></button>`).join('');
+document.getElementById('groups').innerHTML=SK.map(([h,it])=>`<div class="grp"><h4>${esc(h)}</h4><div class="chips">${it.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('');
+
+/* ================= MODAL + LIGHTBOX ================= */
+const modal=document.getElementById('modal'),box=modal.querySelector('.box'),lb=document.getElementById('lb');
+function openP(id){const p=P.find(x=>x.id===id);
+  const gal=p.gal.map(g=>g[0]==='v'?`<video class="tile vid" src="${g[1]}" poster="${g[2]}" controls muted playsinline preload="metadata"></video>`:`<img class="tile ${g[2]?'w':''}" src="${g[1]}" alt="" data-z>`).join('');
+  box.innerHTML=`<div class="mh"><div><div class="label">${esc(p.kind)}</div><h3>${esc(p.title)}</h3></div><button class="x" aria-label="Close">×</button></div>
+  <div class="mb"><p class="mline">${esc(p.line)}</p>
+   <div class="res" style="grid-template-columns:repeat(${Math.min(p.res.length,3)},minmax(0,1fr))">${p.res.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
+   ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
+   <div class="mgrid"><div><h4>Objective</h4><p>${esc(p.obj)}</p><h4>Stack</h4><div class="tags">${p.stack.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
+   <div><h4>My role</h4><ul>${p.role.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div>
+   <h4>Media</h4><div class="gal">${gal}</div>
+   ${p.link||p.more?`<div class="mlinks">${p.link?`<a class="btn a" href="${p.link[1]}" target="_blank" rel="noopener">${esc(p.link[0])} →</a>`:''}${p.more?`<a class="btn" href="${p.more[1]}" target="_blank" rel="noopener">${esc(p.more[0])} ↗</a>`:''}</div>`:''}</div>`;
+  modal.classList.add('open');document.body.style.overflow='hidden';box.querySelector('.x').focus()}
+function closeM(){modal.classList.remove('open');document.body.style.overflow='';box.querySelectorAll('video').forEach(v=>v.pause())}
+document.getElementById('grid').addEventListener('click',e=>{const c=e.target.closest('.proj');if(c)openP(c.dataset.id)});
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.x'))closeM();else if(e.target.matches('img[data-z]')){lb.querySelector('img').src=e.target.src;lb.classList.add('open')}});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.contains('open')?lb.classList.remove('open'):closeM()}});
+
+/* ================= INTRO → SITE ================= */
+const intro=document.getElementById('intro');let ih=null;
+function enterSite(){ih&&ih.stop();const st=document.getElementById('ist'),bx=st.querySelector('.boxwrap');
+  if(bx){const a=st.getBoundingClientRect(),r=bx.getBoundingClientRect();st.style.transformOrigin=`${r.left+r.width/2-a.left}px ${r.top-a.top}px`}
+  intro.classList.add('open');document.body.classList.remove('intro-on');setTimeout(layout,50)}
+function playIntro(){intro.classList.remove('open');document.body.classList.add('intro-on');scrollTo(0,0);
+  ih=mountIntro(document.getElementById('ist'),{lift:false,statusEl:document.getElementById('iss'),onDone:enterSite})}
+document.getElementById('skip').onclick=enterSite;
+document.getElementById('replay').onclick=playIntro;
+if(reduce||location.hash){intro.classList.add('open');document.body.classList.remove('intro-on')}else playIntro();
+
+/* ================= EXPERIENCE DRIVE ================= */
+const drive=document.getElementById('drive'),fillLine=document.getElementById('fillLine'),ticks=[...document.querySelectorAll('#ticks span')],bars=[...document.querySelectorAll('#xprog span')];
+let mobile=false;
+function layout(){document.body.classList.remove('xp-stack');mobile=innerWidth<1000;
+  if(!mobile){const stage=drive.querySelector('.stage'),tallest=Math.max(...[...strip.querySelectorAll('.xbox')].map(x=>x.offsetHeight));mobile=tallest>stage.clientHeight-8}
+  document.body.classList.toggle('xp-stack',mobile);if(mobile){drive.style.height='';return}
+  drive.style.height=(XP.length*120)+'vh';ticks.forEach((t,i)=>t.style.left=((i+.5)/XP.length*100)+'%');onScroll()}
+
+addEventListener('resize',layout);
+
+/* ================= HERO SLAM MAP ================= */
+(function(){
+  const cv=document.getElementById('slam'),x=cv.getContext('2d'),st=document.getElementById('slamSt'),pose=document.getElementById('slamPose');
+  const C=32,R=32;let W,cs,vis=true;
+  const world=[...Array(R)].map((_,y)=>[...Array(C)].map((_,i)=>(i==0||y==0||i==C-1||y==R-1)?1:0));
+  const rect=(a,b,w,h)=>{for(let j=b;j<b+h;j++)for(let i=a;i<a+w;i++)world[j][i]=1};
+  rect(6,5,2,10);rect(13,5,2,10);rect(20,5,2,10);rect(6,20,9,2);rect(20,20,8,2);rect(26,6,2,8);
+  const known=world.map(r=>r.map(()=>-1));
+  const out=[[3,28],[3,2],[10,2],[10,17],[17,17],[17,2],[24,2],[24,16],[29,16],[29,26]];const path=out.concat(out.slice(0,-1).reverse());
+  let seg=0,t=0,pos={x:3.5,y:28.5},ang=0,trail=[],dock=0,mode='map';
+  function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;x.setTransform(d,0,0,d,0,0);W=r.width;cs=Math.min(r.width/C,r.height/R)}
+  function setM(m,l){if(mode!==m){mode=m;st.textContent='● '+l}}
+  function step(){if(mode==='dock'){if(++dock>70)setM('ret','returning');return}
+    const a=path[seg],b=path[seg+1];if(!b){seg=0;t=0;trail=[];dock=0;known.forEach(r=>r.fill(-1));setM('map','mapping');return}
+    const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;t+=.1/L;if(t>=1){t=0;seg++;if(seg===out.length-1&&mode!=='ret'){setM('dock','ArUco docking');return}}
+    const k=Math.min(t,1);pos={x:a[0]+.5+(b[0]-a[0])*k,y:a[1]+.5+(b[1]-a[1])*k};ang=Math.atan2(b[1]-a[1],b[0]-a[0]);trail.push(pos);if(trail.length>400)trail.shift();
+    if(seg>=4&&mode==='map')setM('nav','localised · navigating');
+    for(let an=0;an<6.28;an+=.035)for(let d=0;d<8;d+=.25){const i=Math.floor(pos.x+Math.cos(an)*d),j=Math.floor(pos.y+Math.sin(an)*d);if(i<0||j<0||i>=C||j>=R)break;if(world[j][i]){known[j][i]=1;break}known[j][i]=0}}
+  function draw(){const H=cv.getBoundingClientRect().height,ox=(W-cs*C)/2,oy=(H-cs*R)/2;x.fillStyle='#fffefb';x.fillRect(0,0,W,H);
+    for(let j=0;j<R;j++)for(let i=0;i<C;i++){const k=known[j][i];if(k<0)continue;x.fillStyle=k?'#16181b':'#efede6';x.fillRect(ox+i*cs,oy+j*cs,cs-.6,cs-.6)}
+    const gx=ox+29.5*cs,gy=oy+29*cs,g=cs*1.6;x.fillStyle='#16181b';x.fillRect(gx-g/2,gy-g/2,g,g);x.fillStyle='#fff';[[0,0],[2,1],[1,2],[0,3],[3,3]].forEach(([i,j])=>x.fillRect(gx-g/2+g*.12+i*g*.19,gy-g/2+g*.12+j*g*.19,g*.17,g*.17));
+    if(mode==='dock'){x.strokeStyle='#1f9e7a';x.lineWidth=2;const p=4+3*Math.sin(dock/5);x.strokeRect(gx-g/2-p,gy-g/2-p,g+2*p,g+2*p)}
+    x.strokeStyle='rgba(224,86,27,.6)';x.lineWidth=2;x.setLineDash([4,4]);x.beginPath();trail.forEach((p,i)=>i?x.lineTo(ox+p.x*cs,oy+p.y*cs):x.moveTo(ox+p.x*cs,oy+p.y*cs));x.stroke();x.setLineDash([]);
+    const px=ox+pos.x*cs,py=oy+pos.y*cs;x.strokeStyle='rgba(224,86,27,.13)';x.lineWidth=1;
+    for(let an=0;an<6.28;an+=.14){let d=0;for(;d<8;d+=.25){const i=Math.floor(pos.x+Math.cos(an)*d),j=Math.floor(pos.y+Math.sin(an)*d);if(i<0||j<0||i>=C||j>=R||world[j][i])break}x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(an)*d*cs,py+Math.sin(an)*d*cs);x.stroke()}
+    x.save();x.translate(px,py);x.rotate(ang);x.fillStyle='#e0561b';x.fillRect(-cs*.9,-cs*.7,cs*1.8,cs*1.4);x.fillStyle='#1f9e7a';x.fillRect(-cs*.6,-cs*.45,cs,cs*.9);x.restore();
+    pose.textContent=`x ${(pos.x*.25).toFixed(2)}  y ${(pos.y*.25).toFixed(2)}`}
+  size();addEventListener('resize',()=>{size();draw()});
+  const so=new IntersectionObserver(es=>vis=es[0].isIntersecting);so.observe(cv);
+  for(let i=0;i<40;i++)step();draw();
+  if(!reduce)(function loop(){if(vis){step();draw()}requestAnimationFrame(loop)})();
+})();
+
+/* waypoint bar under the map: show the goal, then drive the page there */
+document.querySelectorAll('.wps a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href'),st=document.getElementById('slamSt');
+  document.querySelectorAll('.wps a').forEach(x=>x.classList.toggle('go',x===a));st.textContent='● goal → '+a.textContent.replace(/[→↓]/g,'').trim().toLowerCase();
+  setTimeout(()=>{document.querySelector(id).scrollIntoView({behavior:reduce?'auto':'smooth'});a.classList.remove('go')},reduce?0:550)}));
+
+/* ================= SIDE PATH ================= */
+(function(){
+  const box=document.querySelector('.sidepath'),svg=document.getElementById('sp'),base=document.getElementById('spBase'),done=document.getElementById('spDone'),bot=document.getElementById('spBot'),goal=document.getElementById('spGoal'),aru=box.querySelector('.sp-aru.bot');
+  let L=0,H=0;
+  function build(){const w=box.clientWidth;H=box.clientHeight;if(!H)return;svg.setAttribute('viewBox',`0 0 ${w} ${H}`);
+    // gentle waypoint path: straight runs with soft bends, like a planned route
+    const c=w/2,n=7,pts=[...Array(n+1)].map((_,i)=>[i===0||i===n?c:(i%2?w*.82:w*.18),H*i/n]);
+    let d=`M${pts[0][0]} 0`;for(let i=1;i<=n;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(y0+y1)/2;d+=` C${x0} ${m} ${x1} ${m} ${x1} ${y1}`}
+    base.setAttribute('d',d);done.setAttribute('d',d);L=done.getTotalLength();done.style.strokeDasharray=L;update()}
+  function update(){if(!L)return;const k=Math.min(Math.max(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),0),1),l=k*L;
+    const p=done.getPointAtLength(l),q=done.getPointAtLength(Math.min(L,l+2));done.style.strokeDashoffset=L-l;
+    bot.style.transform=`translate(${p.x}px,${p.y}px) `;
+    const hit=k>.985;goal.textContent=hit?'goal reached ✓':'goal';goal.classList.toggle('hit',hit);aru.classList.toggle('hit',hit)}
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',build);setTimeout(build,60);
+  const dz=new IntersectionObserver(es=>document.body.classList.toggle('dark-zone',es[0].isIntersecting),{threshold:.35});dz.observe(document.getElementById('contact'));
+})();
+
+/* experience photos open in the lightbox */
+strip.addEventListener('click',e=>{if(e.target.matches('.media img')){lb.querySelector('img').src=e.target.src;lb.classList.add('open')}});
+
+/* ================= SCROLL ================= */
+const hdr=document.getElementById('hdr'),navA=[...document.querySelectorAll('nav a[href^="#"]')];
+function onScroll(){hdr.classList.toggle('sc',scrollY>10);
+  if(!mobile){const r=drive.getBoundingClientRect(),k=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1),n=XP.length;
+    document.body.classList.toggle('drive-zone',r.top<innerHeight*.5&&r.bottom>innerHeight*.5);
+    // each role holds still for a while, then the robot drives to the next one
+    const f=k*(n-1),i0=Math.floor(f),fr=f-i0,hold=.3,e=fr<hold?0:(fr>1-hold?1:(fr-hold)/(1-2*hold)),ee=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2,pos=Math.min(i0+ee,n-1);
+    strip.style.transform=`translateX(${-pos*innerWidth}px)`;
+    fillLine.style.width=((pos+.5)/n*100)+'%';
+    const cur=Math.round(pos);ticks.forEach((t,i)=>t.classList.toggle('on',i===cur));bars.forEach((b,i)=>b.classList.toggle('on',i<=cur))}
+  let cur='';['experience','projects','skills','about','contact'].forEach(id=>{if(document.getElementById(id).getBoundingClientRect().top<innerHeight*.45)cur=id});
+  navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))}
+addEventListener('scroll',onScroll,{passive:true});layout();
+
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),(i%3)*80);io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
